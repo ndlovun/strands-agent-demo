@@ -1,0 +1,5 @@
+boto3>=1.40.0,<2
+beautifulsoup4>=4.13.0,<5
+markdownify>=1.2.0,<2
+requests>=2.32.0,<3
+python-dotenv>=1.0.0,<2
