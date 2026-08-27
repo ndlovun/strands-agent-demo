@@ -19,21 +19,15 @@ excluded.
 ## Prerequisites
 
 - Python 3.14.7, a supported Node.js LTS release, the latest AWS CDK CLI, and Docker with
-  Linux ARM64 build support (Docker Desktop or a compatible engine must be running — the CDK
-  builds the AgentCore container image locally during deployment). The CDK CLI must support
-  the cloud-assembly schema emitted by `aws-cdk-lib>=2.263.0`; older 2.x CLIs can still be
-  incompatible.
+  Linux ARM64 build support.
 - AWS credentials for the target account and region
-- Access to the `global.anthropic.claude-sonnet-4-6` cross-region inference profile
 
 ## Configuration
 
 The AWS account and region are set in exactly one place: a `.env` file at the repo root.
-This file is gitignored, so create it from the committed template before doing anything else:
 
 ```bash
 cp .env.example .env
-# then edit .env and set AWS_ACCOUNT_ID and AWS_REGION
 ```
 
 Every entrypoint (CDK app, scripts, and the Streamlit UI) reads this file. Variables already
@@ -42,12 +36,12 @@ and CI.
 
 ## 1. Deploy infrastructure and load its outputs
 
-Create and activate a virtual environment, then install and deploy the infrastructure:
+Create and activate a virtual environment, then install and deploy the infrastructure.
 
 ```bash
-python3.14 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
-pip install -r infra/requirements.txt
+python -m pip install -r infra/requirements.txt
 set -a && source .env && set +a
 cd infra
 cdk bootstrap "aws://$AWS_ACCOUNT_ID/$AWS_REGION"  # first deployment only
@@ -61,7 +55,7 @@ eval "$(python scripts/export_outputs.py)"
 To scrape a fresh copy of the tastylive articles, upload it, and then sync the knowledge base:
 
 ```bash
-pip install -r scripts/requirements.txt
+python -m pip install -r scripts/requirements.txt
 python scripts/scrape_tastylive.py
 python scripts/sync_kb.py
 ```
@@ -73,7 +67,7 @@ bucket's `articles/` prefix. Use `--no-upload` to inspect local output first.
 If the Markdown files already exist in `data/articles`, skip scraping and run:
 
 ```bash
-pip install -r scripts/requirements.txt
+python -m pip install -r scripts/requirements.txt
 python scripts/upload_articles.py
 ```
 
@@ -95,7 +89,7 @@ aws bedrock-agent-runtime retrieve \
 ## 3. Run the chat UI
 
 ```bash
-pip install -r ui/requirements.txt
+python -m pip install -r ui/requirements.txt
 streamlit run ui/chat_app.py
 ```
 
