@@ -8,6 +8,7 @@ __pycache__/
 .DS_Store
 .agents/
 .claude/
+.serena/
 
 cdk.out/
 infra/cdk.out/
@@ -18,4 +19,5 @@ data/articles/*.md
 !data/articles/.gitkeep
 
 .env
+
 

@@ -14,7 +14,7 @@ class RelevanceFilteredBedrockKnowledgeBaseStore(BedrockKnowledgeBaseStore):
     def __init__(self, *, min_score: float, **store_config: Any) -> None:
         if not 0.0 <= min_score <= 1.0:
             raise ValueError("min_score must be between 0.0 and 1.0")
-        self.min_score = min_score
+        self._relevance_min_score = min_score
         super().__init__(**store_config)
 
     async def search(
@@ -23,7 +23,11 @@ class RelevanceFilteredBedrockKnowledgeBaseStore(BedrockKnowledgeBaseStore):
         options: SearchOptions | None = None,
     ) -> list[MemoryEntry]:
         entries = await super().search(query, options)
-        return [entry for entry in entries if self._relevance_score(entry) >= self.min_score]
+        return [
+            entry
+            for entry in entries
+            if self._relevance_score(entry) >= self._relevance_min_score
+        ]
 
     @staticmethod
     def _relevance_score(entry: MemoryEntry) -> float:

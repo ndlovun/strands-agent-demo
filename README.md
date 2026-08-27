@@ -18,7 +18,7 @@ excluded.
 
 ## Prerequisites
 
-- Python 3.12, a supported Node.js LTS release, the latest AWS CDK CLI, and Docker with
+- Python 3.14.7, a supported Node.js LTS release, the latest AWS CDK CLI, and Docker with
   Linux ARM64 build support (Docker Desktop or a compatible engine must be running — the CDK
   builds the AgentCore container image locally during deployment). The CDK CLI must support
   the cloud-assembly schema emitted by `aws-cdk-lib>=2.263.0`; older 2.x CLIs can still be
@@ -45,7 +45,7 @@ and CI.
 Create and activate a virtual environment, then install and deploy the infrastructure:
 
 ```bash
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r infra/requirements.txt
 set -a && source .env && set +a
